@@ -61,10 +61,10 @@ public class VehicleController {
         log.info("POST /vehicles -> VehicleController.addVehicle");
         // Mon TODO 4 done. The ID is required: without it the database cannot save the row and the
         // request ended in an unhandled exception. Answer 400 Bad Request before calling the service.
-//        if (vehicle.getId() == null || vehicle.getId().isBlank()) {
-//            log.warn("POST /vehicles without an id, answering 400");
-//            return ResponseEntity.badRequest().build();         // 400, no body
-//        }
+        if (vehicle.getId() == null || vehicle.getId().isBlank()) {
+            log.warn("POST /vehicles without an id, answering 400");
+            return ResponseEntity.badRequest().build();         // 400, no body
+        }
         VehicleSummary saved = service.add(vehicle);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);   // 201
     }
