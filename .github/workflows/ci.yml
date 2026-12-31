@@ -68,6 +68,7 @@ jobs:
           curl --fail --silent --show-error http://localhost:8080/vehicles/T-301
           echo
           echo "Smoke test passed"
+
   # Wed TODO 4c (if ahead): a step "Show the app log" with if: failure() that runs: cat app.log
       - name: Show the app log
         if: failure()
