@@ -62,7 +62,7 @@ jobs:
   #   curl --fail --silent --show-error http://localhost:8080/vehicles/T-301
   #   with an echo after each curl, and echo "Smoke test passed" at the end.
       - name: Smoke test
-      - run: |
+        run: |
           curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused http://localhost:8080/actuator/health
           echo
           curl --fail --silent --show-error http://localhost:8080/vehicles/T-301
